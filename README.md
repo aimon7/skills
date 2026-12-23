@@ -2,11 +2,17 @@
 
 A collection of [agent skills](https://agentskills.io/) by [@aimon7](https://github.com/aimon7).
 
-No skills have been published yet.
+## Available skills
+
+| Skill | What it does |
+| --- | --- |
+| [`review-and-verify-pr`](skills/review-and-verify-pr/SKILL.md) | Runs browser verification and code review in parallel and reports findings only in chat. |
+| [`orchestrate`](skills/orchestrate/SKILL.md) | Applies the model configuration you provide to each subagent. |
+| [`capture-before-and-after`](skills/capture-before-and-after/SKILL.md) | Captures paired screenshots and GIFs and commits them to an orphan branch for a PR description. |
 
 ## Installation
 
-Once the first skill is available, run this from your project directory and follow the prompts.
+Run this from your project directory and follow the prompts.
 
 ```sh
 npx skills add aimon7/skills
