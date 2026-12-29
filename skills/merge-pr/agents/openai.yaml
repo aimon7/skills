@@ -1,0 +1,4 @@
+interface:
+  display_name: "merge-PR"
+  short_description: "Merge a PR, verify production, and clean up locally"
+  default_prompt: "Use $merge-pr to merge this PR, verify it is live in production, then remove its local worktree and branch and archive this workspace or thread."

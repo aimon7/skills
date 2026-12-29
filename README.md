@@ -7,6 +7,7 @@ A collection of [agent skills](https://agentskills.io/) by [@aimon7](https://git
 | Skill | What it does |
 | --- | --- |
 | [`review-and-verify-pr`](skills/review-and-verify-pr/SKILL.md) | Runs browser verification and code review in parallel and reports findings only in chat. |
+| [`merge-PR`](skills/merge-pr/SKILL.md) | Merges a PR, verifies the change is live in production, then removes the local worktree and branch and archives the current workspace or thread. |
 | [`orchestrate`](skills/orchestrate/SKILL.md) | Applies the model configuration you provide to each subagent. |
 | [`capture-before-and-after`](skills/capture-before-and-after/SKILL.md) | Captures paired screenshots and GIFs and commits them to an orphan branch for a PR description. |
 
