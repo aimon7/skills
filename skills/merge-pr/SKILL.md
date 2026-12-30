@@ -28,9 +28,19 @@ If merging or deployment fails, needs intervention, or cannot be verified, stop 
 
 ## 3. Clean up and archive
 
-Recheck the recorded path and branch against the merged PR immediately before cleanup. Proceed only for this task's linked worktree and local PR branch at the original PR head SHA. Stop if there are uncommitted changes, untracked or ignored user files, or other sessions using the checkout. Preserve the primary checkout, shared branches, and remote refs. Treat already removed items as complete.
+Use `git worktree list --porcelain` to identify this task's linked worktree and the separate checkout of origin's default branch (`main` or `master`). Verify the task branch still points to the original PR head SHA. Preserve the primary checkout, shared branches, and remote branches. Treat already removed items as complete.
 
-If the host archives and removes both items in one action, use it once as the final step. Otherwise, run these steps from a surviving checkout.
+### Preserve local configuration and pull
+
+Inventory untracked and ignored files, including nested paths. Transfer local configuration such as `paseo.json`, every `.env` and `.env.*` file, and `.codex/config.toml`. Leave generated caches and build outputs behind. Stop for tracked edits, other unsaved work, or another session using the task checkout.
+
+1. Copy each file to the same relative path in the default checkout. Reuse identical files. If a destination differs or is tracked, leave it untouched and save the incoming file in a private, unique backup directory under `git rev-parse --git-common-dir`. Report backup paths. Keep file contents out of logs, staging, and commits.
+2. From the default checkout, fetch `origin` and check for incoming paths that would overwrite local files, including ignored ones. If safe, run `git pull --ff-only origin <main-or-master>`. On conflict or failure, stop with the source files and worktree intact.
+3. After the pull, verify every saved copy matches its source byte for byte. Only then remove the verified source files from the task worktree. Recheck its path, branch, head SHA, and clean status before removal.
+
+### Remove the worktree and archive
+
+If the host archives and removes both items in one action, use it once as the final step. Otherwise, run these steps from the default checkout.
 
 1. Remove the clean linked worktree with `git worktree remove` and verify its absence with `git worktree list`.
 2. Confirm the branch tip still matches the original head SHA and run `git branch -d -- <branch>`. If Git refuses solely because a squash or rebase changed ancestry, verify no worktree uses the branch and delete it conditionally with `git update-ref -d refs/heads/<branch> <original-head-sha>`. Verify the local ref is gone.
